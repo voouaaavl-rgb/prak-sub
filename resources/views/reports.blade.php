@@ -5,8 +5,8 @@
 <script src="{{ asset('assets/js/chart.min.js') }}"></script>
 <script>
 const rows = @json($rows);
-Chart.defaults.global.defaultFontColor = '#4b4566';
-Chart.defaults.scale.gridLines.color = 'rgba(124,58,237,.1)';
+Chart.defaults.global.defaultFontColor = '#cfc9ea';
+Chart.defaults.scale.gridLines.color = 'rgba(167,139,250,.12)';
 new Chart(document.getElementById('chart'), {
     type: 'bar',
     data: {
