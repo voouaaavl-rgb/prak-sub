@@ -13,7 +13,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->prepend(\App\Http\Middleware\EnsureDatabase::class);
-        $middleware->web(append: [\App\Http\Middleware\UiLocale::class]);
+        $middleware->web(append: [\App\Http\Middleware\UiLocale::class, \App\Http\Middleware\NormalizeDates::class]);
         $middleware->redirectGuestsTo('/');
         $middleware->redirectUsersTo('/events');
     })
