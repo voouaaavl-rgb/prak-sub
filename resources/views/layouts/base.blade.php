@@ -6,6 +6,7 @@
     <title>Event Backend</title>
     <link href="{{ asset('assets/css/bootstrap.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/css/custom.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/css/theme.css') }}?v=2" rel="stylesheet">
 </head>
 <body>@yield('body')</body>
 </html>
