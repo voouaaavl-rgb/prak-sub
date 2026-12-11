@@ -31,7 +31,7 @@ class TicketController extends Controller
             'special_validity' => 'nullable|in:amount,date',
             'amount' => 'exclude_unless:special_validity,amount|required|integer|min:1',
             'valid_until' => 'exclude_unless:special_validity,date|required|date_format:Y-m-d H:i,Y-m-d',
-        ], ['name.required' => 'Name is required.']);
+        ], ['name.required' => __('Name is required.')]);
 
         $rule = match ($d['special_validity'] ?? null) {
             'amount' => ['type' => 'amount', 'amount' => (int) $d['amount']],

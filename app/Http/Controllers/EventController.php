@@ -45,7 +45,7 @@ class EventController extends Controller
             'slug' => ['required', 'max:45', 'regex:/\A[a-z0-9-]+\z/',
                 Rule::unique('events')->where('organizer_id', auth()->id())->ignore($event?->id)],
             'date' => 'required|date_format:Y-m-d',
-        ], ['name.required' => 'Name is required.', 'slug.required' => $slug, 'slug.regex' => $slug,
-            'slug.unique' => 'Slug is already used']);
+        ], ['name.required' => __('Name is required.'), 'slug.required' => __($slug), 'slug.regex' => __($slug),
+            'slug.unique' => __('Slug is already used')]);
     }
 }

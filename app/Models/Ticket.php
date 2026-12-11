@@ -17,8 +17,8 @@ class Ticket extends Model
     {
         $r = $this->rule();
         return match ($r['type'] ?? null) {
-            'date' => 'Available until '.\Carbon\Carbon::parse($r['date'])->format('F j, Y'),
-            'amount' => $r['amount'].' tickets available',
+            'date' => __('Available until :date', ['date' => \Carbon\Carbon::parse($r['date'])->translatedFormat(__('F j, Y'))]),
+            'amount' => __(':count tickets available', ['count' => $r['amount']]),
             default => null,
         };
     }

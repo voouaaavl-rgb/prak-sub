@@ -25,6 +25,6 @@ class ChannelController extends Controller
 
     private function data(Request $request): array
     {
-        return $request->validate(['name' => 'required|string|max:45'], ['name.required' => 'Name is required.']);
+        return $request->validate(['name' => 'required|string|max:45'], ['name.required' => __('Name is required.')]);
     }
 }

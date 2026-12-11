@@ -1,9 +1,9 @@
 @php($value = old($name, $value ?? ''))
 <div class="row"><div class="col-12 {{ ($type ?? '') === 'textarea' ? '' : 'col-lg-4' }} mb-3">
-    <label for="{{ $name }}">{{ $label }}</label>
+    <label for="{{ $name }}">{{ __($label) }}</label>
     @if(isset($options))
         <select class="form-control @error($name) is-invalid @enderror" id="{{ $name }}" name="{{ $name }}">
-            @foreach($options as $k => $text)<option value="{{ $k }}" @selected((string) $k === (string) $value)>{{ $text }}</option>@endforeach
+            @foreach($options as $k => $text)<option value="{{ $k }}" @selected((string) $k === (string) $value)>{{ __($text) }}</option>@endforeach
         </select>
     @elseif(($type ?? '') === 'textarea')
         <textarea class="form-control @error($name) is-invalid @enderror" id="{{ $name }}" name="{{ $name }}" rows="5">{{ $value }}</textarea>

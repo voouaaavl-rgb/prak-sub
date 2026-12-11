@@ -40,7 +40,7 @@ class SessionController extends Controller
             'start' => 'required|date_format:Y-m-d H:i',
             'end' => 'required|date_format:Y-m-d H:i|after:start',
             'description' => 'required|string',
-        ], ['title.required' => 'Title is required.']);
+        ], ['title.required' => __('Title is required.')]);
 
         // talk входит в основной билет, отдельной цены у него нет
         if ($d['type'] === 'talk' || ! ($d['cost'] ?? 0)) $d['cost'] = null;
@@ -50,7 +50,7 @@ class SessionController extends Controller
             $busy = Session::where('room_id', $d['room_id'])
                 ->where('start', '<', $d['end'].':00')->where('end', '>', $d['start'].':00')
                 ->when($session->id, fn ($q) => $q->whereKeyNot($session->id))->exists();
-            if ($busy) throw ValidationException::withMessages(['room_id' => 'Room already booked during this time']);
+            if ($busy) throw ValidationException::withMessages(['room_id' => __('Room already booked during this time')]);
             $session->fill($d)->save();
         });
     }

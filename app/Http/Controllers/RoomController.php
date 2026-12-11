@@ -29,6 +29,6 @@ class RoomController extends Controller
             'name' => 'required|string|max:45',
             'channel_id' => ['required', Rule::in($event->channels()->pluck('id'))],
             'capacity' => 'required|integer|min:1|max:1000000',
-        ], ['name.required' => 'Name is required.']);
+        ], ['name.required' => __('Name is required.')]);
     }
 }
