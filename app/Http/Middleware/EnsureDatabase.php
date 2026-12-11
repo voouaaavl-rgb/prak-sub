@@ -32,7 +32,7 @@ class EnsureDatabase
             }
         }
         if (! $pdo) {
-            $message = 'MySQL не запущен или не принимает подключение. Откройте значок OSPanel → «Модули» → MySQL → «Включить» и обновите страницу.';
+            $message = 'MySQL is not running or is not accepting connections. Open the OSPanel icon → Modules → MySQL → Enable, then refresh the page.';
             return $request->is('api/*')
                 ? response()->json(['message' => $message], 503)
                 : response('<meta charset="utf-8"><h2>'.$message.'</h2><p>'.e($error).'</p>', 503);
