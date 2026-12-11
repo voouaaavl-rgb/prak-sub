@@ -12,6 +12,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        $middleware->prepend(\App\Http\Middleware\EnsureDatabase::class);
         $middleware->redirectGuestsTo('/');
         $middleware->redirectUsersTo('/events');
     })
