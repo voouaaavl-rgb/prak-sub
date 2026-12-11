@@ -1,0 +1,11 @@
+@extends('forms.layout', ['model' => $session, 'what' => 'session', 'action' => $session->exists ? route('events.sessions.update', [$event, $session]) : route('events.sessions.store', $event)])
+@section('fields')
+@include('forms.field', ['name' => 'type', 'label' => 'Type', 'value' => $session->type, 'options' => ['talk' => 'Talk', 'workshop' => 'Workshop']])
+@include('forms.field', ['name' => 'title', 'label' => 'Title', 'value' => $session->title])
+@include('forms.field', ['name' => 'speaker', 'label' => 'Speaker', 'value' => $session->speaker])
+@include('forms.field', ['name' => 'room_id', 'label' => 'Room', 'value' => $session->room_id, 'options' => $rooms->mapWithKeys(fn ($r) => [$r->id => $r->name.' / '.$r->channel->name])])
+@include('forms.field', ['name' => 'cost', 'label' => 'Cost', 'type' => 'number', 'value' => $session->cost ?? 0])
+@include('forms.field', ['name' => 'start', 'label' => 'Start', 'value' => $session->start?->format('Y-m-d H:i'), 'hint' => 'yyyy-mm-dd HH:MM'])
+@include('forms.field', ['name' => 'end', 'label' => 'End', 'value' => $session->end?->format('Y-m-d H:i'), 'hint' => 'yyyy-mm-dd HH:MM'])
+@include('forms.field', ['name' => 'description', 'label' => 'Description', 'type' => 'textarea', 'value' => $session->description])
+@endsection
