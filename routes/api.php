@@ -1,8 +1,13 @@
 <?php
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\ApiController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
+Route::prefix('v1')->controller(ApiController::class)->group(function () {
+    Route::get('events', 'events');
+    Route::get('organizers/{organizer}/events/{event}', 'event');
+    Route::post('organizers/{organizer}/events/{event}/registration', 'register');
+    Route::post('login', 'login')->middleware('throttle:60,1');
+    Route::post('logout', 'logout');
+    Route::get('registrations', 'registrations');
+});
